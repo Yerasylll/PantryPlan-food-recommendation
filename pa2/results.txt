@@ -1,0 +1,10 @@
+test_adversarial (test_core.Checks.test_adversarial) ... ok
+test_empty (test_core.Checks.test_empty) ... ok
+test_plan (test_core.Checks.test_plan) ... ok
+test_unknown (test_core.Checks.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK
+20 cases, 200 cards, 0 violations, 200 exact reasons
