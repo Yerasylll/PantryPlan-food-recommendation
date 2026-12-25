@@ -1,5 +1,8 @@
 # PantryPlan
 
+**Capstone PA2** — [Current run instructions and scope](docs/integration.md). Older delivery notes below describe the pre-course prototype.
+
+
 ## Delivery update: 23 October 2026
 
 The repository owner approved integrating documentation PRs [#2](https://github.com/Yerasylll/PantryPlan-food-recommendation/pull/2), [#3](https://github.com/Yerasylll/PantryPlan-food-recommendation/pull/3) and [#4](https://github.com/Yerasylll/PantryPlan-food-recommendation/pull/4) without teammate review. They are now merged. This records delivery availability, not peer or supervisor approval. Earlier pending statements below describe the original preparation stage.
