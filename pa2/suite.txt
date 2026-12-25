@@ -1,0 +1,17 @@
+test_adversarial (test_core.Checks.test_adversarial) ... ok
+test_empty (test_core.Checks.test_empty) ... ok
+test_plan (test_core.Checks.test_plan) ... ok
+test_unknown (test_core.Checks.test_unknown) ... ok
+test_http (test_http.Flow.test_http) ... 127.0.0.1 - - [18/Dec/2026 15:45:27] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:27] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:27] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 15:45:27] code 400, message Check ingredient labels and plan
+127.0.0.1 - - [18/Dec/2026 15:45:27] "POST / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.549s
+
+OK
+20 cases, 200 cards, 0 violations, 200 exact reasons
+HTTP plan 4,4 grain0 x2, sauce0 x2, invalid ID rejected
