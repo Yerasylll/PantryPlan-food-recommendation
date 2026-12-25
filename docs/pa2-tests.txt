@@ -1,0 +1,91 @@
+
+> pantryplan@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ catalog has unique IDs and valid ingredient references, quantities and dietary labels (1.928792ms)
+✔ vegan constraint holds for every returned recipe and plan slot (13.1765ms)
+✔ ingredient exclusions and allergen filters are hard constraints (0.194542ms)
+✔ time limit holds and empty candidate list is explicit (2.405834ms)
+✔ TF-IDF vectors are normalized and ingredient preference affects order (0.384584ms)
+✔ unknown preference tokens cause finite deterministic fallback scores (0.28625ms)
+✔ likes change scores; dislikes exclude items (0.198834ms)
+✔ baseline orders by cooking time without relaxing filters (0.175917ms)
+✔ planner fills unique day/meal slots with matching meal types and serving sizes (1.740541ms)
+✔ planner rotates compatible options before repeating (1.470041ms)
+✔ grocery quantities scale and aggregate repeated ingredients (0.226875ms)
+✔ pantry subtracts once from combined total and clamps at zero (0.089458ms)
+✔ direct product additions share grocery aggregation with meal plan (0.063584ms)
+✔ invalid quantities, IDs and profiles are rejected (0.268292ms)
+✔ saved plans discard duplicate, malformed and newly incompatible slots (0.132208ms)
+✔ product catalog uses the same hard dietary constraints (0.05175ms)
+✔ Python and JS reference rankings agree across multiple profiles (120.523375ms)
+✔ application begins with a complete editable week (6.222583ms)
+✔ week navigation handles month and year boundaries (0.119ms)
+✔ moving occupied meals swaps day assignments without changing servings or ingredients (0.160875ms)
+✔ moving to an empty day and rejecting incompatible meal columns (0.15675ms)
+✔ updated dietary constraints reconcile every saved week for all saved weeks (2.7925ms)
+✔ stored data drops malformed weeks, slots, quantities, and products (3.959125ms)
+✔ invalid stored profiles recover with a valid independent default (1.53175ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.384917
+test_conflict (test_api.PantryAPI.test_conflict) ... 127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+ok
+test_twenty_cases (test_api.PantryAPI.test_twenty_cases) ... 127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+ok
+test_validation (test_api.PantryAPI.test_validation) ... 127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 400 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 400 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 413 -
+127.0.0.1 - - [25/Dec/2026 22:49:00] "POST /api/recommend HTTP/1.1" 200 -
+ok
+test_empty (test_hybrid.Ranking.test_empty) ... ok
+test_filters (test_hybrid.Ranking.test_filters) ... ok
+test_order (test_hybrid.Ranking.test_order) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.534s
+
+OK
+Demo catalogue: 194 validated cards
+test_adversarial (test_core.Checks.test_adversarial) ... ok
+test_empty (test_core.Checks.test_empty) ... ok
+test_plan (test_core.Checks.test_plan) ... ok
+test_unknown (test_core.Checks.test_unknown) ... ok
+test_http (test_http.Flow.test_http) ... 127.0.0.1 - - [25/Dec/2026 22:49:01] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:01] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:01] "POST / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 22:49:01] code 400, message Check ingredient labels and plan
+127.0.0.1 - - [25/Dec/2026 22:49:01] "POST / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.544s
+
+OK
+20 cases, 200 cards, 0 violations, 200 exact reasons
+HTTP plan 4,4 grain0 x2, sauce0 x2, invalid ID rejected

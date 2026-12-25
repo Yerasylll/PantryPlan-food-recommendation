@@ -404,6 +404,41 @@ function renderOverview() {
         )
   }`;
 }
+async function pantryPicks() {
+  const box = document.createElement("section");
+  $("#content").prepend(box);
+  const pantry = Object.keys(state.pantry).filter(id => state.pantry[id] > 0);
+  if (!pantry.length) {
+    box.textContent = "Add pantry items to see matching meals.";
+    return;
+  }
+  box.className = "pantry-picks";
+  box.textContent = "Finding pantry matches…";
+  try {
+    const response = await fetch("/api/recommend", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({mode:"pantry", pantry, profile: Object.fromEntries(["diet","maxMinutes","excluded","avoidAllergens","disliked"].map(k => [k,state.profile[k]]))}),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) { box.textContent = "Check your pantry and exclusion settings before retrying."; return; }
+    const {results} = await response.json();
+    box.innerHTML = '<h2 class="section-title">From your pantry</h2><p>Ranked by ingredient match · 18 demo recipes</p>';
+    const note = document.createElement("p");
+    note.textContent = "Excluded ingredients: " + (state.profile.excluded.join(", ") || "none");
+    box.append(note);
+    if (!results.length) box.append("No matches with these preferences.");
+    for (const item of results) {
+      const recipe = catalog.recipes.find(r => r.id === item.id);
+      const button = document.createElement("button");
+      button.className = "outline";
+      button.dataset.schedule = recipe.id;
+      button.textContent = "+ " + recipe.name + " · uses " + item.matches.map(id => catalog.products.find(p => p.id === id).name).join(", ");
+      box.append(button);
+    }
+  } catch {
+    box.textContent = "Pantry service unavailable. Browse the local recipes below.";
+  }
+}
 function render() {
   renderHeader();
   $("#content").innerHTML = {
@@ -413,6 +448,7 @@ function render() {
     pantry: renderPantry,
     overview: renderOverview,
   }[view]();
+  if (view === "recipes" && !savedOnly && !$("#search").value.trim()) pantryPicks();
 }
 function navigate(next) {
   view = ["overview", "recipes", "planner", "groceries", "pantry"].includes(

@@ -2747,3 +2747,7 @@ h1 {
         padding: 12px 13px
     }
 }
+.pantry-picks {background:#f1f5e9; border:1px solid #cbd9bd; border-radius:18px; padding:18px 22px; margin:0 0 22px; color:#234434}
+.pantry-picks h2 {margin:0}
+.pantry-picks p {margin:6px 0; font-size:14px}
+.pantry-picks button {margin:6px 8px 0 0; background:white; white-space:normal; height:auto}
